@@ -516,9 +516,30 @@ public class RealmHandler {
         //event.setResult(Result.DENY);
     }
 
+    /**
+     * Villagers flee from Zombie Titans. Was added on every LivingSpawnEvent, which includes AllowDespawn
+     * (every 32 ticks): each villager collected a new 96-block scan task every 1.6 s, the server got slower
+     * the longer it ran. Now added once on join, and the scan runs once a second.
+     */
     @SubscribeEvent
-    public void createEvent(LivingSpawnEvent event) {
-        if (event.getEntityLiving() instanceof EntityVillager)
-            ((EntityVillager)event.getEntityLiving()).tasks.addTask(0, new EntityAIAvoidEntity((EntityVillager)event.getEntityLiving(), EntityZombieTitan.class, 96.0F, 1.2D, 1.2D));
+    public void createEvent(net.minecraftforge.event.entity.EntityJoinWorldEvent event) {
+        if (event.getWorld().isRemote || !(event.getEntity() instanceof EntityVillager)) return;
+        EntityVillager v = (EntityVillager) event.getEntity();
+        for (net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry e : v.tasks.taskEntries) if (e.action instanceof AvoidZombieTitan) return;
+        v.tasks.addTask(0, new AvoidZombieTitan(v));
+    }
+
+    private static final class AvoidZombieTitan extends EntityAIAvoidEntity<EntityZombieTitan> {
+        private final EntityVillager v;
+
+        AvoidZombieTitan(EntityVillager v) {
+            super(v, EntityZombieTitan.class, 96.0F, 1.2D, 1.2D);
+            this.v = v;
+        }
+
+        @Override
+        public boolean shouldExecute() {
+            return (v.ticksExisted + v.getEntityId()) % 20 == 0 && super.shouldExecute();
+        }
     }
 }

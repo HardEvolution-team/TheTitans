@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.9
+### Fixed
+- Crash when a titan threw up a block from a mod that rejects some metadata values (e.g. MCreator facing blocks): the block's default state is used instead.
+
+## 1.2.8
+### Fixed
+- Server got slower the longer it ran in worlds with villagers (TPS 20 → 10-16 within minutes): every villager collected another "flee from Zombie Titan" task (a 96-block entity scan) every 1.6 seconds. It is now added once, and the scan runs once a second.
+
 ## 1.2.7
 ### Fixed
 - Crash (ArrayIndexOutOfBoundsException in WorldGenVein) when an ore vein reached below Y 0 or above Y 255, e.g. when entering the Void Island dimension.

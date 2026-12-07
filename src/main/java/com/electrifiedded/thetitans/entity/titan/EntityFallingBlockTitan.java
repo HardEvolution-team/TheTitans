@@ -54,7 +54,14 @@ public class EntityFallingBlockTitan extends EntityFallingBlock {
         fld145815h = 40;
         fld145816i = 2.0F;
         fld145814a = p_i45319_9_;
-        fld145811e = p_i45319_8_.getStateFromMeta(p_i45319_9_);
+        IBlockState state;
+        try {
+            // some mods throw for metas they never produce (e.g. MCreator facing blocks)
+            state = p_i45319_8_.getStateFromMeta(p_i45319_9_);
+        } catch (RuntimeException e) {
+            state = p_i45319_8_.getDefaultState();
+        }
+        fld145811e = state;
         preventEntitySpawning = true;
         setSize(0.98F, 0.98F);
         setPosition(p_i45319_2_, p_i45319_4_, p_i45319_6_);
