@@ -43,6 +43,7 @@ public class TitanConfig {
     public static int rechargeSecondsRevive;
     public static int graceBeatsRevive;
     public static double regenPercentUser;
+    public static double titanBlastDropChance;
     public static int regenCombatWaitUser;
     public static boolean onTierUpHeal;
     public static boolean hpOnLoginRestore;
@@ -63,6 +64,7 @@ public class TitanConfig {
         }
 
 dormantFastTick = TheTitans.config.get("general", "Dormant Titans Fast Tick", true, "Dormant titans standing on the ground run their full tick only once per 10 ticks (big TPS saving).").getBoolean();
+        titanBlastDropChance = TheTitans.config.get("general", "Titan Explosion Block Drop Chance", 0.0D, "Chance (0..1) that a block destroyed by a titan-made explosion (titan fireballs, guard fireballs, smash blasts) still drops its normal item. Titan fights produce ~150 block drops per second and thousands of loose items wreck the TPS, so the default is 0 (no drops, like titan stomps). 1 = vanilla drops (merged into stacks).", 0.0D, 1.0D).getDouble();
                 antiCheatIs = TheTitans.config.get("general", "Enable Anti Cheat", true, TheTitans.translate("config", "boolean.anticheat")).getBoolean();
         mobsUnited = TheTitans.config.get("general", "Enable The United Realms of Minecraftia", false, TheTitans.translate("config", "boolean.urm")).getBoolean();
         progressionEnable = TheTitans.config.get("general", "Enable Progression Multiplier", true, TheTitans.translate("config", "boolean.progressionmulti")).getBoolean();

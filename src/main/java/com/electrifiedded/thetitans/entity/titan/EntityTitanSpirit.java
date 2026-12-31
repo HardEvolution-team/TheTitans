@@ -52,6 +52,7 @@ import java.util.Iterator;
 import java.util.List;
 
 public class EntityTitanSpirit extends EntityFlying {
+    private boolean transferringToOverworld;
     private static final DataParameter<Byte> HUNTING_VESSEL = EntityDataManager.<Byte>createKey(EntityTitanSpirit.class, DataSerializers.BYTE);
     private static final DataParameter<Float> TONNAGE_V = EntityDataManager.<Float>createKey(EntityTitanSpirit.class, DataSerializers.FLOAT);
     private static final DataParameter<Integer> KIND_SPIRIT = EntityDataManager.<Integer>createKey(EntityTitanSpirit.class, DataSerializers.VARINT);
@@ -219,8 +220,16 @@ public class EntityTitanSpirit extends EntityFlying {
             com.electrifiedded.thetitans.handler.ChunkLoadHooks.haltLoading(this);
     }
 
+    @Override
     @SuppressWarnings("unchecked")
     public void setDead() {
+        // changeDimension removes the source entity through World.removeEntity -> setDead.
+        if (transferringToOverworld) {
+            super.setDead();
+            return;
+        }
+        if (isDead) return;
+
         if (!world.isRemote) {
             switch (fetchKindSpirit()) {
                 case 1:
@@ -327,8 +336,12 @@ public class EntityTitanSpirit extends EntityFlying {
                     if ((world.provider instanceof WorldProviderVoid)) {
                         if (mobPrev != null)
                             ((EntityPlayer)mobPrev).sendMessage(new TextComponentString("In the end, you are your own undoing."));
-                        // TODO 1.7.10 manual transferEntityToWorld replaced with vanilla changeDimension(0); original re-created entity in overworld
-                        changeDimension(0);
+                        transferringToOverworld = true;
+                        try {
+                            changeDimension(0);
+                        } finally {
+                            transferringToOverworld = false;
+                        }
                     }
 
                     else {

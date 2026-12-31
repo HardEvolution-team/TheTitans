@@ -265,6 +265,9 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.electrifiedded.thetitans.entity.titan.EntitySilverfishTitan.class, manager -> new com.electrifiedded.thetitans.client.render.entity.RenderOmegafish(manager));
         RenderingRegistry.registerEntityRenderingHandler(com.electrifiedded.thetitans.entity.titan.EntityCaveSpiderTitan.class, manager -> new com.electrifiedded.thetitans.client.render.entity.RenderCaveSpiderTitan(manager));
         RenderingRegistry.registerEntityRenderingHandler(com.electrifiedded.thetitans.entity.titan.EntitySpiderTitan.class, manager -> new com.electrifiedded.thetitans.client.render.entity.RenderSpiderTitan(manager));
+        com.electrifiedded.thetitans.client.dweller.RenderDwellerTitan.register();
+        if (!com.electrifiedded.thetitans.compat.mutant.MutantTitans.loaded() && !com.electrifiedded.thetitans.compat.dweller.DwellerTitans.REGISTERED.isEmpty())
+            RenderingRegistry.registerEntityRenderingHandler(com.electrifiedded.thetitans.entity.titan.mutant.EntityTitanThrownBlock.class, com.electrifiedded.thetitans.client.render.mutant.RenderTitanThrownBlock::new);
         if (com.electrifiedded.thetitans.compat.mutant.MutantTitans.loaded()) {
             RenderingRegistry.registerEntityRenderingHandler(com.electrifiedded.thetitans.entity.titan.mutant.EntityMutantZombieTitan.class, com.electrifiedded.thetitans.client.render.mutant.RenderMutantZombieTitan::new);
             RenderingRegistry.registerEntityRenderingHandler(com.electrifiedded.thetitans.entity.titan.mutant.EntityMutantSkeletonTitan.class, com.electrifiedded.thetitans.client.render.mutant.RenderMutantSkeletonTitan::new);

@@ -506,10 +506,14 @@ public class EntityGhastMinion extends EntityCreature implements IMob, IRangedAt
     // Steps are now half the body width: any obstacle the ghast body would hit still overlaps a sampled box.
     private boolean isTraversableCourse(double arg70790n1, double arg70790n3, double arg70790n5, double arg70790n7) {
         double stride = Math.max(1.0D, this.width * 0.5D);
-        int steps = Math.max(1, (int)Math.ceil(arg70790n7 / stride));
-        double d4 = (this.xWaypoint - this.posX) / steps;
-        double d5 = (this.yWaypoint - this.posY) / steps;
-        double d6 = (this.zWaypoint - this.posZ) / steps;
+        // PERF — waypoints sit near the player/master, often hundreds of blocks away: only the next
+        // 32 blocks of the course are checked (the course is re-checked every 2-6 ticks anyway).
+        double look = Math.min(arg70790n7, 32.0D);
+        int steps = Math.max(1, (int)Math.ceil(look / stride));
+        double scale = arg70790n7 > 1.0E-4D ? look / arg70790n7 / steps : 0.0D;
+        double d4 = (this.xWaypoint - this.posX) * scale;
+        double d5 = (this.yWaypoint - this.posY) * scale;
+        double d6 = (this.zWaypoint - this.posZ) * scale;
         AxisAlignedBB axisalignedbb = this.getEntityBoundingBox();
         for (int i = 1; i < steps; i++) {
             axisalignedbb = axisalignedbb.offset(d4, d5, d6);

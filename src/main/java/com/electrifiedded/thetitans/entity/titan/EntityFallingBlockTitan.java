@@ -151,7 +151,7 @@ public class EntityFallingBlockTitan extends EntityFallingBlock {
                         }
 
                         else if (fld145813c && fld145808f) {
-                            entityDropItem(new ItemStack(fld145811e.getBlock(), 1, fld145811e.getBlock().damageDropped(fld145811e)), 0.0F);
+                            com.electrifiedded.thetitans.util.perf.ExplosionDropPool.drop(world, posX, posY, posZ, new ItemStack(fld145811e.getBlock(), 1, fld145811e.getBlock().damageDropped(fld145811e)));
                         }
                     }
                 }
@@ -168,7 +168,7 @@ public class EntityFallingBlockTitan extends EntityFallingBlock {
                         }
                     }
 
-                    entityDropItem(new ItemStack(fld145811e.getBlock(), 1, fld145811e.getBlock().damageDropped(fld145811e)), 0.0F);
+                    com.electrifiedded.thetitans.util.perf.ExplosionDropPool.drop(world, posX, posY, posZ, new ItemStack(fld145811e.getBlock(), 1, fld145811e.getBlock().damageDropped(fld145811e)));
                     fall(fld145812b, 1.0F);
                     setDead();
                 }

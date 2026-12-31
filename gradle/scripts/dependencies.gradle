@@ -27,6 +27,19 @@ dependencies {
         compileOnly "com.cleanroommc:lwjglx:1.0.0"
     }
     modImplementation files("${rootDir}/../ArchaicLib/build/libs/archaiclib-${archaiclib_version}-dev.jar")
+    // dweller/horror mods are on the dev classpath by default so runClient/runServer have the dweller titans;
+    // opt out with -PnoDwellers (dev only: the published jar never depends on them)
+    if (!project.hasProperty('noDwellers')) {
+        ['CaveDweller','SteveDweller','FrankMimicker','Assimilator','Hydra','PaleHound',
+         'TheManFromTheFog','Antlers','HybridVX','AnomalyRephased','TheKnocker','FinalGoatman'].each { folder ->
+            def port = file("${rootDir}/../${folder}")
+            def props = new Properties()
+            new File(port, 'gradle.properties').withInputStream { props.load(it) }
+            def dev = new File(port, "build/libs/${props.mod_id}-${props.mod_version}-dev.jar")
+            if (!dev.exists()) { logger.warn("dweller titans: ${folder} not built (${dev.name}), its titan will be missing"); return }
+            modRuntimeOnly files(dev)
+        }
+    }
     // optional: Mutant Creatures Legacy in dev runs, to test the Mutant Titans (jar is NOT part of this repo)
     def mutantsJar = file("${rootDir}/../_mutants/mutants.jar")
     if (mutantsJar.exists())

@@ -24,7 +24,7 @@ public class AnimationAPI {
 
     @EventHandler
     public void init(FMLInitializationEvent e) {
-        wrapper = NetworkRegistry.INSTANCE.newSimpleChannel("AnimAPI");
+        wrapper = NetworkRegistry.INSTANCE.newSimpleChannel("TitansAnimAPI");
         wrapper.registerMessage(PacketAnim.Handler.class, PacketAnim.class, 0, Side.CLIENT);
     }
 

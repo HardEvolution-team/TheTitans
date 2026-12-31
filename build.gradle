@@ -57,8 +57,10 @@ unimined.minecraft {
         if (use_access_transformer.toBoolean()) {
             accessTransformer "${rootProject.projectDir}/src/main/resources/$access_transformer_locations"
         }
-        loader "0.5.14-alpha"
+        loader "0.6.13-alpha"
         runs.all {
+            // dev only: -PrunDir=run/server2 lets several test servers run side by side
+            if (project.hasProperty('runDir')) workingDir = file(project.property('runDir'))
             // ponytail: only the DEFAULT config has mixins (MixinRangedAttribute); an empty config crashes Mixin at load.
             systemProperty("crl.dev.mixin", "${mod_id}.default.mixin.json")
             args += ['--username', minecraft_username]

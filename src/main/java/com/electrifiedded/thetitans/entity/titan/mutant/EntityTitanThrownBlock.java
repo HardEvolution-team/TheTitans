@@ -29,6 +29,8 @@ import net.minecraft.world.WorldServer;
 public class EntityTitanThrownBlock extends Entity {
     private static final DataParameter<Integer> BLOCK = EntityDataManager.createKey(EntityTitanThrownBlock.class, DataSerializers.VARINT);
     private static final DataParameter<Float> SIZE = EntityDataManager.createKey(EntityTitanThrownBlock.class, DataSerializers.FLOAT);
+    /** Plain rock torn out of the ground: dust instead of ender particles. */
+    private static final DataParameter<Boolean> ROCK = EntityDataManager.createKey(EntityTitanThrownBlock.class, DataSerializers.BOOLEAN);
 
     public static final double GRAVITY = 0.06D;
 
@@ -36,6 +38,8 @@ public class EntityTitanThrownBlock extends Entity {
     private int throwerId = -1;
     private float damage = 100.0F;
     private int age;
+    /** Only for show: bursts into dust, hurts nobody, breaks nothing. */
+    private boolean debris;
 
     public EntityTitanThrownBlock(World world) {
         super(world);
@@ -56,6 +60,7 @@ public class EntityTitanThrownBlock extends Entity {
     protected void entityInit() {
         dataManager.register(BLOCK, Block.getStateId(Blocks.END_STONE.getDefaultState()));
         dataManager.register(SIZE, 1.0F);
+        dataManager.register(ROCK, false);
     }
 
     @Override
@@ -71,6 +76,19 @@ public class EntityTitanThrownBlock extends Entity {
 
     public float getBlockSize() {
         return dataManager.get(SIZE);
+    }
+
+    public EntityTitanThrownBlock rock() {
+        dataManager.set(ROCK, true);
+        return this;
+    }
+
+    public EntityTitanThrownBlock debris(double mx, double my, double mz) {
+        debris = true;
+        motionX = mx;
+        motionY = my;
+        motionZ = mz;
+        return rock();
     }
 
     /** Spin angle for the renderer. */
@@ -94,7 +112,11 @@ public class EntityTitanThrownBlock extends Entity {
         prevPosZ = posZ;
         if (world.isRemote) {
             float s = getBlockSize();
-            for (int i = 0; i < 4; i++)
+            if (dataManager.get(ROCK))
+                for (int i = 0; i < 3; i++)
+                    world.spawnParticle(EnumParticleTypes.BLOCK_DUST, true, posX + (rand.nextDouble() - 0.5D) * s, posY + rand.nextDouble() * s, posZ + (rand.nextDouble() - 0.5D) * s,
+                            0.0D, 0.05D, 0.0D, Block.getStateId(getBlock()));
+            else for (int i = 0; i < 4; i++)
                 world.spawnParticle(EnumParticleTypes.PORTAL, posX + (rand.nextDouble() - 0.5D) * s, posY + rand.nextDouble() * s, posZ + (rand.nextDouble() - 0.5D) * s,
                         (rand.nextDouble() - 0.5D) * 2.0D, -rand.nextDouble(), (rand.nextDouble() - 0.5D) * 2.0D);
             setPosition(posX + motionX, posY + motionY, posZ + motionZ);
@@ -115,7 +137,7 @@ public class EntityTitanThrownBlock extends Entity {
         RayTraceResult hit = world.rayTraceBlocks(from, to, false, true, false);
         // anything living inside the sweep of the cube
         AxisAlignedBB sweep = getEntityBoundingBox().expand(motionX, motionY, motionZ);
-        List<Entity> list = world.getEntitiesWithinAABBExcludingEntity(this, sweep);
+        List<Entity> list = debris ? java.util.Collections.<Entity>emptyList() : world.getEntitiesWithinAABBExcludingEntity(this, sweep);
         for (Entity e : list) {
             if (!(e instanceof EntityLivingBase) || e == thrower || !e.canBeCollidedWith())
                 continue;
@@ -136,17 +158,23 @@ public class EntityTitanThrownBlock extends Entity {
 
     private void impact(double x, double y, double z) {
         float s = getBlockSize();
+        if (debris) {
+            if (world instanceof WorldServer)
+                ((WorldServer)world).spawnParticle(EnumParticleTypes.BLOCK_DUST, true, x, y + s * 0.5D, z, (int)(12 + s * 8), s * 0.4D, s * 0.4D, s * 0.4D, 0.15D, Block.getStateId(getBlock()));
+            setDead();
+            return;
+        }
         if (thrower != null && thrower.isEntityAlive()) {
             MutantTitans.strikeAround(thrower, x, y, z, s * 1.4D, damage, 4, 1.2D);
             MutantTitans.groundBurst(world, x, y, z, (int)(30 + s * 12));
-            MutantTitans.play(this, "entity.mutant_enderman.teleport", 12.0F, 0.5F);
+            if (!dataManager.get(ROCK)) MutantTitans.play(this, "entity.mutant_enderman.teleport", 12.0F, 0.5F);
         }
         boolean grief = world.getGameRules().getBoolean("mobGriefing");
-        world.newExplosion(thrower != null ? thrower : this, x, y, z, Math.min(7.0F, 2.0F + s * 0.6F), false, grief);
+        world.newExplosion(thrower != null ? thrower : this, x, y, z, dataManager.get(ROCK) ? Math.min(5.0F, 1.0F + s * 0.4F) : Math.min(7.0F, 2.0F + s * 0.6F), false, grief);
         if (world instanceof WorldServer) {
             WorldServer ws = (WorldServer)world;
             ws.spawnParticle(EnumParticleTypes.BLOCK_DUST, x, y + s * 0.5D, z, (int)(60 + s * 20), s * 0.5D, s * 0.5D, s * 0.5D, 0.3D, Block.getStateId(getBlock()));
-            ws.spawnParticle(EnumParticleTypes.PORTAL, x, y + s * 0.5D, z, 120, s * 0.6D, s * 0.6D, s * 0.6D, 1.0D);
+            if (!dataManager.get(ROCK)) ws.spawnParticle(EnumParticleTypes.PORTAL, x, y + s * 0.5D, z, 120, s * 0.6D, s * 0.6D, s * 0.6D, 1.0D);
         }
         setDead();
     }

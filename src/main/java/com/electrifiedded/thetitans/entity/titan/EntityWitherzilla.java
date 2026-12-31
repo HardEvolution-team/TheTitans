@@ -135,7 +135,7 @@ public final class EntityWitherzilla extends EntityTitan implements IRangedAttac
     }
 
     public float getRenderSizeModifier() {
-        return isOmegaFormIn() ? 128.0F : 64.0F;
+        return MAX_SHADOW_MODIFIER; // shadow radius multiplier only, see EntityTitan
     }
 
     protected void entityInit() {

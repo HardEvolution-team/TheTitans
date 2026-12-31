@@ -1,4 +1,16 @@
 # Mutant Titans (Mutant Creatures Legacy integration); other strings fall back to en_us
+entity.thetitans.CaveDwellerTitan.name=Титан — Пещерный обитатель
+entity.thetitans.SteveDwellerTitan.name=Титан — Стив-двеллер
+entity.thetitans.MimickerTitan.name=Титан — Фрэнк-подражатель
+entity.thetitans.AssimilatorTitan.name=Титан-ассимилятор
+entity.thetitans.HydraTitan.name=Титан — Король двеллеров
+entity.thetitans.PaleHoundTitan.name=Титан — Бледная гончая
+entity.thetitans.ManFromTheFogTitan.name=Титан — Человек из тумана
+entity.thetitans.AntlersTitan.name=Титан-вендиго
+entity.thetitans.HybridVXTitan.name=Титан — Гибрид VX
+entity.thetitans.AnomalyTitan.name=Титан-аномалия
+entity.thetitans.KnockerTitan.name=Титан — Стучащий
+entity.thetitans.FinalGoatmanTitan.name=Титан — Козлочеловек
 entity.thetitans.MutantZombieTitan.name=Титан-мутант зомби
 entity.thetitans.MutantSkeletonTitan.name=Титан-мутант скелет
 entity.thetitans.MutantWitherSkeletonTitan.name=Титан-мутант скелет-иссушитель
@@ -20,3 +32,9 @@ item.titanic_mutant_skeleton_helmet.name=Титанический череп м�
 item.titanic_mutant_skeleton_chestplate.name=Титанический нагрудник мутанта-скелета
 item.titanic_mutant_skeleton_leggings.name=Титанические поножи мутанта-скелета
 item.titanic_mutant_skeleton_boots.name=Титанические ботинки мутанта-скелета
+item.titanic_dweller_horn.name=Титанический рог Обитателя
+item.titanic_steve_shard.name=Титанический осколок Стива
+item.mimic_voicebox.name=Голосовой короб Мимика
+item.assimilated_core.name=Ассимилированное ядро
+item.dweller_king_crown.name=Корона Короля Обитателей
+item.pale_fang.name=Бледный клык

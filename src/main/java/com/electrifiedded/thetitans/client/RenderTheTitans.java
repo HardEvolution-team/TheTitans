@@ -156,6 +156,8 @@ public class RenderTheTitans {
         createEntity(com.electrifiedded.thetitans.entity.misc.EntityEnderSquid.class, "EnderSquid");
         buildGiant(EntityExecutorDragon.class, "EnderDragonTitan");
         com.electrifiedded.thetitans.compat.mutant.MutantTitans.registerEntities();
+        com.electrifiedded.thetitans.compat.dweller.DwellerTitans.registerEntities();
+        com.electrifiedded.thetitans.compat.horror.HorrorTitans.registerEntities();
 
         EntityRegistry.addSpawn(EntityBlaze.class, 50, 2, 2, EnumCreatureType.MONSTER, Biomes.HELL);
         EntityRegistry.addSpawn(EntityWither.class, 1, 1, 1, EnumCreatureType.MONSTER, Biomes.HELL);

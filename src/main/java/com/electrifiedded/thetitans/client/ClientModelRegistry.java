@@ -32,6 +32,8 @@ public class ClientModelRegistry {
             register(Item.getItemFromBlock(block));
         for (Item item : com.electrifiedded.thetitans.compat.mutant.MutantTitanItems.ALL)
             register(item);
+        for (Item item : com.electrifiedded.thetitans.entity.titan.dweller.DwellerLoot.ALL)
+            register(item);
     }
 
     // swap the baked builtin/entity model for the katana/axe with a perspective-recording wrapper so

@@ -6,6 +6,7 @@
   "client": [],
   "mixins": [
     "MixinEntityLivingBase",
+    "MixinExplosion",
     "MixinRangedAttribute",
     "MixinWorld"
   ],

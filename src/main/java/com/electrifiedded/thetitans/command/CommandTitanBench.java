@@ -51,6 +51,24 @@ public class CommandTitanBench extends CommandBase {
         if (run != null)
             throw new CommandException("bench already running");
         String mode = args.length > 0 ? args[0].toLowerCase() : "dormant"; // append +boss to include Witherzilla
+        if (mode.startsWith("dweller=") && (mode.endsWith("+allmoves") || mode.endsWith("+behavior"))) {
+            String species = mode.substring(8, mode.indexOf('+'));
+            boolean behavior = mode.endsWith("+behavior");
+            server.addScheduledTask(() -> DwellerBench.run(sender, species, behavior));
+            return;
+        }
+        if ("dweller-cleanup".equals(mode)) {
+            net.minecraft.world.World w = sender.getEntityWorld();
+            for (net.minecraft.entity.Entity entity : new java.util.ArrayList<>(w.loadedEntityList)) {
+                if (entity instanceof com.electrifiedded.thetitans.entity.titan.dweller.EntityDwellerTitan
+                        && entity.getTags().contains("dwellerbench")) w.removeEntityDangerously(entity);
+            }
+            return;
+        }
+        if ("dweller".equals(mode)) {
+            DwellerBench.table(sender);
+            return;
+        }
         int ticks = args.length > 1 ? parseInt(args[1], 20, 20000) : 400;
         int copies = args.length > 2 ? parseInt(args[2], 1, 20) : 1;
         if (!registered) {
@@ -62,7 +80,7 @@ public class CommandTitanBench extends CommandBase {
     }
 
     public List<String> getTabCompletions(MinecraftServer server, ICommandSender sender, String[] args, @Nullable BlockPos targetPos) {
-        return args.length == 1 ? getListOfStringsMatchingLastWord(args, "dormant", "awake", "none", "profile", "mutant") : Collections.emptyList();
+        return args.length == 1 ? getListOfStringsMatchingLastWord(args, "dormant", "awake", "none", "profile", "mutant", "dweller") : Collections.emptyList();
     }
 
     private static void msg(Run r, String s) {

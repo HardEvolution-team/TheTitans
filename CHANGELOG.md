@@ -1,5 +1,88 @@
 # Changelog
 
+## 1.4.1
+### Fixed
+- Crash with other mods that bundle the same animation API: the network channel `AnimAPI` is now `TitansAnimAPI`. Server and clients must use the same version.
+- ArchaicLib 3.25.67.10 or newer is now declared as required, so an older library is reported instead of crashing. Download: https://github.com/HardEvolution-team/ArchaicLib/releases
+
+### Also new since 1.3.1
+Dweller titans reworked (needs ArchaicLib 3.25.67.10):
+- New bodies and skins from the new dweller designs (Cave Dweller, Assimilator, Frank Mimicker, Pale Hound, HybridVX, The Man From The Fog); every titan also grows horns, spikes, claws, tendrils and a burning core, and bone wings, halos or a door frame in the second phase.
+- The Knocker Titan has a jointed model instead of the plain biped.
+- All moves, death, roar, rise and sleep animated anew; tendrils and wings sway and trail behind the body.
+- New last stand below 35% health: CATACLYSM, three blows with shock waves, falling rocks and a different curse for each titan.
+- Heavy blows send a wave through the ground (jump over it) and throw up chunks of earth; landing spots are marked; stomps and swipes chain in the second phase.
+- Grabbed victims stay in the Mimicker's hands; fog no longer hides the tallest titans.
+
+## 1.4.0
+Dweller titans reworked (needs ArchaicLib 3.25.67.10):
+- New bodies and skins from the new dweller designs (Cave Dweller, Assimilator, Frank Mimicker, Pale Hound, HybridVX, The Man From The Fog); every titan also grows horns, spikes, claws, tendrils and a burning core, and bone wings, halos or a door frame in the second phase.
+- The Knocker Titan has a jointed model instead of the plain biped.
+- All moves, death, roar, rise and sleep animated anew; tendrils and wings sway and trail behind the body.
+- New last stand below 35% health: CATACLYSM, three blows with shock waves, falling rocks and a different curse for each titan.
+- Heavy blows send a wave through the ground (jump over it) and throw up chunks of earth; landing spots are marked; stomps and swipes chain in the second phase.
+- Grabbed victims stay in the Mimicker's hands; fog no longer hides the tallest titans.
+
+## 1.3.1
+### Fixed
+- Titan Spirit: sending the spirit to the Overworld (changeDimension) went through its death logic, so its death effects/drops could fire on transfer and it could be removed twice. The transfer is now a plain move; death logic runs once.
+
+## 1.3.0
+### Added - Dweller Titans (12 titans, each needs its creature's mod)
+- Cave Dweller, Steve Dweller, Frank Mimicker, Assimilator, Hydra (The Dweller King) and Pale Hound titans, plus The Man From The Fog, Antlers, HybridVX, Anomaly, The Knocker and The Final Goatman titans. A titan is registered only when the mod of its creature is installed.
+- Every move, the phase 2 roar and the death now play a keyframed animation (wind-up, impact, settle) on the server-synced animation clock, so the pose peaks exactly on the server's hit tick. New poses: dormant statue, rising from the statue, staring from afar, freezing when looked at, and a roar on first sight. The Knocker's biped model uses the same animations.
+- Hidden phase 2 parts (Frank's second arms, the Hydra's extra heads) grow in during the phase 2 roar; the Steve Dweller's skin shards fall away.
+- Natural spawn (config `dweller_titans` / `Natural Spawn`, off by default): below Y=40 in big caves, at a quarter of the Zombie Titan's chance.
+
+### Credits
+- Models, textures and sounds of the dwellers come from their mods: Cave Dweller and its forks (MIT), The Man From The Fog, Antlers, HybridVX, Anomaly Rephased, The Knocker and The Final Goatman, read from those mods at runtime.
+
+## 1.2.21
+### Added (dweller titans, work in progress, not released)
+- Every dweller and horror titan now has its own three moves (two normal, one from phase 2 at half health), 36 in all: Cave Dweller Charge / Cave Scream / Ceiling Drop, Steve Dweller Block Throw / Mimic Mine / Shard Burst, Frank Mimicker Voice Lure / Grab & Slam / Belly Bite, Assimilator Tendril Lash / Assimilate / Spawnlings, Hydra Triple Bite / Head Breath / King's Call, Pale Hound Pounce / Maul / Darkness Howl, Man From The Fog Fog Rush / Long Reach / Blackout, Antlers Gore / Forest Leap / Mad Hunt, HybridVX Breach / Footfall / Void Maw, Anomaly Statue / Darkness / Hunt, Knocker Knock / Window Watch / Intruder, Final Goatman Flank / Lure / False Death. Moves are picked by distance; phase 2 moves only after the phase 2 roar.
+- Each move has a wind-up, impact and settle pose on the titan model, sounds, and a cooldown (shorter in phase 2).
+- Death: an 80-tick fall to the knees and onto the face, then the titanic loot of the Zombie Titan plus one material per dweller: Titanic Dweller Horn, Titanic Steve Shard, Mimic Voicebox, Assimilated Core, Dweller King Crown, Pale Fang.
+- Creatures a titan calls in (Spawnlings, King's Call) drop no loot and no experience.
+- Config section `dweller_titans`: enable each titan, `HP Multiplier`, `Natural Spawn` (off by default).
+
+### Changed
+- A dweller titan stalking a player farther than 24 blocks from its edge only creeps and freezes; it attacks once the player comes closer, hurts it, or it reaches phase 2. Before, the tallest titans swiped from 50+ blocks away while stalking.
+- The stomp now reaches 8 blocks past the titan's edge. It used to reach 8 blocks from its centre, which was inside the body of every dweller titan.
+
+## 1.2.20
+### Fixed
+- The real cause of the <1 FPS freeze when a titan (including dweller titans) is spawned: titans returned their giant scale multiplier (16-128x) as the render size modifier, which vanilla multiplies into the shadow radius, so a 4-block shadow became a 64+ block one walked every frame. The shadow multiplier is now capped at 2.
+
+## 1.2.19
+### Fixed
+- Spawning or looking at a big titan could drop the client below 1 FPS: every titan hitbox part cast a shadow of radius 1 + width/2 (over 15 blocks on the largest titans), and The One Probe drew it a second time in its HUD preview. Part shadows are now capped at 4 blocks.
+
+## 1.2.18
+### Fixed
+- 78 swords, axes, pickaxes, shovels and hoes (Adamantium, Adminium, Harcadium, Void, Titanus, metal tools and others) were held like flat items instead of like tools: their models now use the handheld pose.
+
+## 1.2.17
+### Fixed
+- Spawning a dweller or horror titan (most visibly the Anomaly titan) froze the client: its shadow radius was half its width (up to 14 blocks), and vanilla shadow rendering walks every block in that cube each frame. Dweller titan shadows are now capped at 4 blocks, like the vanilla titans.
+
+## 1.2.16
+### Changed (dweller titans, work in progress, not released)
+- Dweller and horror titans now have the same size ratio as the vanilla titans: a titan is 48 times the creature as it stands (the Zombie Titan is 48 times a zombie, 96 blocks). Before, every dweller titan was forced to 92-124 blocks, so the Man From The Fog titan was smaller than the Zombie Titan although the Man is taller than a zombie. New heights: Cave Dweller 93, Steve Dweller 117, Man From The Fog 119, Anomaly 131, Final Goatman 155, HybridVX 161, Pale Hound 175, Hydra 176, Assimilator 208, Antlers 228, Frank Mimicker 256, Knocker 96.
+- New titan models for the six dwellers (tools/titan_geo.py). The added parts are no longer flat-coloured boxes painted on an extra texture strip: each new part is a copy of a part the creature already has, with its own texture. The models are scarier through proportions: longer limbs, claws and necks, wider jaws, an inner row of teeth (Cave Dweller), arms down to the knees and a longer maw (Steve Dweller), a second pair of arms (Frank Mimicker, phase 2), two more heads (Hydra, phase 2). The limbs are no longer inflated, which had broken their textures.
+- Titan models stand on the ground in their idle pose, and the animation files include tracks for the copied bones.
+
+## 1.2.15
+### Changed
+- Blocks destroyed by titan-made explosions (titan fireballs, Ghast Guard fireballs, smash blasts) no longer drop items by default, the same as blocks a titan stomps through. Titan fights produced about 150 block drops per second. New config option `general/Titan Explosion Block Drop Chance` (0 to 1, default 0); set it to 1 for the old behaviour. Chest and other container contents still drop.
+
+### Performance
+- Titan fights no longer flood the world with dropped items. Block drops from explosions (titan fireballs, smashes, TNT), from landed titan-thrown blocks and from titan smashes are collected during each server tick and dropped as merged full stacks: one per item kind per 16-block area. A stack is first added to items of the same kind already lying in that area. In the test world, a titan fight spawned about 25,000 single items in 2 minutes, and ticking them took 30-35% of every server tick. Nothing is lost: the same items drop, in far fewer entities.
+- Dev option `-Dthetitans.itemtrace=true` logs where item entities are spawned from.
+
+## 1.2.10
+### Performance
+- Ghast Guards and Ghast Minions no longer check their whole flight path to a waypoint that can be hundreds of blocks away (near the player or their master). Only the next 32 blocks are checked. In a world with a Ghast Titan and its 24 guards this check took about 21% of every server tick.
+
 ## 1.2.9
 ### Fixed
 - Crash when a titan threw up a block from a mod that rejects some metadata values (e.g. MCreator facing blocks): the block's default state is used instead.

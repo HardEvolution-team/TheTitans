@@ -1256,9 +1256,7 @@ public class EntityTitan extends EntityCreature implements ITitan, ITitanHitbox 
             double x = box.minX + rand.nextDouble() * (box.maxX - box.minX);
             double z = box.minZ + rand.nextDouble() * (box.maxZ - box.minZ);
             double y = Math.max(box.minY, 0D) + 0.5D;
-            net.minecraft.entity.item.EntityItem item = new net.minecraft.entity.item.EntityItem(world, x, y, z, st);
-            item.setDefaultPickupDelay();
-            world.spawnEntity(item);
+            com.electrifiedded.thetitans.util.perf.ExplosionDropPool.drop(world, x, y, z, st);
         }
         smashDrops.clear();
     }
@@ -1347,8 +1345,12 @@ public class EntityTitan extends EntityCreature implements ITitan, ITitanHitbox 
         return 1;
     }
 
+    public static final float MAX_SHADOW_MODIFIER = 2.0F;
+
     public float getRenderSizeModifier() {
-        return fetchScaleMultiplierGiant();
+        // Only used by vanilla Render.renderShadow (radius = shadowSize * this). The giant multiplier (16-64x) made
+        // the shadow walk hundreds of thousands of blocks per frame (<1 FPS on spawn). Keep it small.
+        return Math.min(fetchScaleMultiplierGiant(), MAX_SHADOW_MODIFIER);
     }
 
     public void addPotionEffect(PotionEffect arg70690n1) {

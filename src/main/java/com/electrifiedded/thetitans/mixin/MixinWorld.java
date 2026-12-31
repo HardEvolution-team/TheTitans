@@ -68,4 +68,14 @@ public abstract class MixinWorld {
         if (com.electrifiedded.thetitans.util.perf.TitanProfiler.enabled && !isRemote && thetitans$entDepth > 0 && --thetitans$entDepth == 0)
             com.electrifiedded.thetitans.util.perf.TitanProfiler.stop(entity.getClass(), com.electrifiedded.thetitans.util.perf.TitanProfiler.Sec.ENTITY, thetitans$entT0);
     }
+
+    /** Captures item drops of a large explosion into merged stacks (ExplosionDropPool). */
+    @Inject(method = "spawnEntity", at = @At("HEAD"), cancellable = true)
+    private void thetitans$poolExplosionDrops(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+        if (entity instanceof net.minecraft.entity.item.EntityItem && !isRemote && com.electrifiedded.thetitans.util.perf.ItemSpawnTrace.ON)
+            com.electrifiedded.thetitans.util.perf.ItemSpawnTrace.record();
+        if (entity instanceof net.minecraft.entity.item.EntityItem
+                && com.electrifiedded.thetitans.util.perf.ExplosionDropPool.capture((World)(Object)this, (net.minecraft.entity.item.EntityItem)entity))
+            cir.setReturnValue(true);
+    }
 }
